@@ -52,6 +52,8 @@ h1, p {
 }
 
 .panorama {
+  --photo-position: 46% center;
+
   position: absolute;
   inset: 0;
   background: var(--color-linen);
@@ -63,7 +65,63 @@ h1, p {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  object-position: 46% center;
+  object-position: var(--photo-position);
+}
+
+.panorama-motion {
+  mask: url("assets/video/foreground-mask.webp") var(--photo-position) / cover no-repeat;
+  pointer-events: none;
+}
+
+.motion-control {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: var(--space-xs);
+  inset-inline-end: var(--space-xs);
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-ivory);
+  cursor: pointer;
+}
+
+.motion-control[hidden] { display: none; }
+
+.motion-control:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.motion-control::before,
+.motion-control::after {
+  grid-area: 1 / 1;
+  content: "";
+}
+
+.motion-control::before {
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background: rgb(36 26 22 / 80%);
+}
+
+.motion-control::after {
+  border-block: 5px solid transparent;
+  border-inline-start: 8px solid currentColor;
+  margin-inline-start: 2px;
+}
+
+.motion-control[data-playing]::after {
+  inline-size: 10px;
+  block-size: 10px;
+  margin-inline-start: 0;
+  border: 0;
+  border-inline: 3px solid currentColor;
 }
 
 .panorama::after {
