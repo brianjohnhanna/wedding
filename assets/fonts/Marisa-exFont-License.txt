@@ -1,0 +1,15 @@
+Marisa.otf
+License: Free for Personal Use
+Link: https://exfont.com/marisa.font
+
+Marisa-Light.otf
+License: Free for Personal Use
+Link: https://exfont.com/marisa-light.font
+
+Marisa-Medium.otf
+License: Free for Personal Use
+Link: https://exfont.com/marisa-medium.font
+
+Marisa-Bold.otf
+License: Free for Personal Use
+Link: https://exfont.com/marisa-bold.font
