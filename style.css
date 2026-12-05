@@ -25,9 +25,8 @@
 
 :root {
   --color-ivory: #f0e8d8;
-  --color-linen: #cbb89b;
+  --color-sky: #c4cbd5;
   --color-plum: #6d3b47;
-  --color-paper: #fcfaf5;
   --color-primary: #452f29;
 
   --font-caption: Marisa, sans-serif;
@@ -41,9 +40,12 @@
   box-sizing: border-box;
 }
 
+html, body {
+  background-color: var(--color-sky);
+}
+
 body {
   margin: 0;
-  background: var(--color-paper);
   color: var(--color-primary);
   font: 400 1rem / var(--line-height) var(--font-caption);
 }
@@ -56,8 +58,14 @@ h1, p {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(min(40svh, 12rem), 1fr) auto;
-  min-block-size: 100svh;
+  grid-template-rows: minmax(auto, 1fr) auto;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  /* Inset the text while the panorama fills the whole page. */
+  padding-top: max(clamp(0.75rem, 6.3svh, 4rem), calc(env(safe-area-inset-top, 0px) + var(--space-sm)));
+  padding-right: max(var(--space-md), env(safe-area-inset-right, 0px));
+  padding-bottom: max(clamp(1.4rem, 5.5svh, 3.5rem), calc(env(safe-area-inset-bottom, 0px) + var(--space-md)));
+  padding-left: max(var(--space-md), env(safe-area-inset-left, 0px));
   text-align: center;
   text-transform: uppercase;
 }
@@ -72,7 +80,6 @@ h1, p {
 
   position: absolute;
   inset: 0;
-  background: var(--color-linen);
 }
 
 .panorama-photo {
@@ -96,11 +103,31 @@ h1, p {
   content: "";
 }
 
+.safari-toolbar-bleed {
+  overscroll-behavior-y: none;
+}
+
+.safari-toolbar-bleed body {
+  position: relative;
+  /* Give the floating toolbar photo pixels below the text viewport. */
+  padding-bottom: max(104px, 100lvh - 100svh);
+}
+
+.safari-toolbar-bleed .save-the-date {
+  position: static;
+}
+
+.safari-toolbar-bleed .panorama::after {
+  /* Safari may paint the status bar with the page's background color. */
+  background:
+    linear-gradient(var(--color-sky), transparent 2rem),
+    linear-gradient(to bottom, transparent 48%, rgb(24 18 15 / 70%));
+}
+
 .panorama-label {
-  position: absolute;
-  z-index: 1;
-  inset-block-start: clamp(0.75rem, 6.3svh, 4rem);
-  inset-inline: var(--space-md);
+  position: relative;
+  grid-row: 1;
+  align-self: start;
   font-size: clamp(0.875rem, 2.05vw, 2rem);
   letter-spacing: 0.24em;
 }
@@ -110,7 +137,7 @@ h1, p {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(6px, 1.6vw, 18px);
   inline-size: max-content;
-  max-inline-size: calc(100% - 2 * var(--space-md));
+  max-inline-size: 100%;
   margin-inline: auto;
 }
 
@@ -138,7 +165,7 @@ h1, p {
   grid-row: 2;
   align-content: center;
   gap: clamp(0.8rem, 2.1vw, 2rem);
-  padding: var(--space-md) var(--space-md) clamp(1.4rem, 5.5svh, 3.5rem);
+  padding-block-start: var(--space-md);
   color: var(--color-ivory);
 }
 
