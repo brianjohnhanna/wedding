@@ -1,25 +1,18 @@
 const grass = document.querySelector(".panorama-motion")
-const control = document.querySelector(".motion-control")
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
 
-let pausedByVisitor = false
 let request = 0
 let maskReady
 
-function showMotion(playing) {
-  grass.hidden = !playing
-  control.toggleAttribute("data-playing", playing)
-  const label = playing ? "Pause background motion" : "Play background motion"
-  control.setAttribute("aria-label", label)
-  control.title = label
+function showStillPhoto() {
+  grass.pause()
+  grass.hidden = true
 }
 
 async function updateMotion() {
   const current = ++request
-  if (reducedMotion.matches || pausedByVisitor) {
-    grass.pause()
-    showMotion(false)
-    control.hidden = reducedMotion.matches
+  if (reducedMotion.matches) {
+    showStillPhoto()
     return
   }
 
@@ -34,28 +27,15 @@ async function updateMotion() {
   try {
     await grass.play()
   } catch {
-    if (current !== request) return
-    pausedByVisitor = true
-    showMotion(false)
-    control.hidden = Boolean(grass.error)
+    if (current === request) showStillPhoto()
     return
   }
 
-  if (current === request) {
-    showMotion(true)
-    control.hidden = false
-  }
+  if (current === request) grass.hidden = false
 }
 
 if (CSS.supports("mask-image", 'url("")')) {
-  control.addEventListener("click", () => {
-    pausedByVisitor = !pausedByVisitor
-    updateMotion()
-  })
-  grass.addEventListener("error", () => {
-    showMotion(false)
-    control.hidden = true
-  })
+  grass.addEventListener("error", showStillPhoto)
   reducedMotion.addEventListener("change", updateMotion)
   updateMotion()
 }
