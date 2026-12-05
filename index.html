@@ -6,13 +6,28 @@
     <meta name="description" content="Sylvia Louw and Brian Hanna are getting married on August 28, 2027, in Bridgewater, Vermont.">
     <title>Sylvia Louw &amp; Brian Hanna Wedding · August 28, 2027</title>
     <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
     <script src="motion.js?v=2" defer></script>
+    <script src="countdown.js" defer></script>
   </head>
   <body>
     <main class="save-the-date">
       <div class="panorama">
-        <p class="panorama-label">Save the date</p>
+        <p class="panorama-label countdown-fallback">Save the date</p>
+        <div class="panorama-label countdown" data-countdown-to="2027-08-28T00:00:00-04:00" role="timer" hidden>
+          <span class="countdown-part" aria-hidden="true">
+            <span class="countdown-number" data-countdown-days></span>
+            <span class="countdown-unit" data-countdown-day-label>Days</span>
+          </span>
+          <span class="countdown-part" aria-hidden="true">
+            <span class="countdown-number" data-countdown-hours></span>
+            <span class="countdown-unit">Hours</span>
+          </span>
+          <span class="countdown-part" aria-hidden="true">
+            <span class="countdown-number" data-countdown-minutes></span>
+            <span class="countdown-unit">Minutes</span>
+          </span>
+        </div>
         <img class="panorama-photo" src="assets/photos/dusk-panorama-1600.webp"
           srcset="assets/photos/dusk-panorama-960.webp 960w,
                   assets/photos/dusk-panorama-1600.webp 1600w,

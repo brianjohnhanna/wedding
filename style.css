@@ -7,6 +7,22 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: Mirra;
+  src: url("assets/fonts/Mirra.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Crimson Pro";
+  src: url("assets/fonts/CrimsonPro.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+}
+
 :root {
   --color-ivory: #f0e8d8;
   --color-linen: #cbb89b;
@@ -89,6 +105,33 @@ h1, p {
   letter-spacing: 0.24em;
 }
 
+.countdown:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1.6vw, 18px);
+  inline-size: max-content;
+  max-inline-size: calc(100% - 2 * var(--space-md));
+  margin-inline: auto;
+}
+
+.countdown-part {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-inline-size: 46px;
+}
+
+.countdown-number {
+  font: 400 clamp(33px, 4.7vw, 48px) / 0.95 Mirra, Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: normal;
+}
+
+.countdown-unit {
+  font: 500 11px / 1.2 "Crimson Pro", Georgia, serif;
+  letter-spacing: 0.16em;
+}
+
 .announcement {
   position: relative;
   display: grid;
@@ -127,6 +170,10 @@ h1, p {
 }
 
 @media (max-width: 36rem) and (aspect-ratio < 4/5) {
+  .countdown-number {
+    font-size: clamp(27px, 8.1vw, 33px);
+  }
+
   .couple-names {
     font-size: clamp(1.65rem, 7.6vw, 2.75rem);
     letter-spacing: 0.16em;
