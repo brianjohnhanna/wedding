@@ -213,7 +213,7 @@ h1, p {
   }
 
   .couple-names > span + span {
-    animation-delay: calc(var(--entry-start-delay) + 95ms);
+    animation-delay: calc(var(--entry-start-delay) + var(--second-name-delay, 0ms));
   }
 
   .wedding-details {
@@ -240,6 +240,7 @@ h1, p {
   }
 
   .couple-names {
+    --second-name-delay: 95ms;
     font-size: clamp(1.65rem, 7.6vw, 2.75rem);
     letter-spacing: 0.16em;
   }
