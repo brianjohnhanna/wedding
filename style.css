@@ -196,6 +196,44 @@ h1, p {
   padding-inline-start: clamp(1rem, 3.25vw, 3.5rem);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .save-the-date {
+    --entry-start-delay: 330ms;
+  }
+
+  .couple-names > span,
+  .wedding-details,
+  .panorama-label {
+    animation: announcement-enter 650ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--entry-start-delay);
+  }
+
+  .couple-names > span {
+    --entry-offset: 16px;
+  }
+
+  .couple-names > span + span {
+    animation-delay: calc(var(--entry-start-delay) + 95ms);
+  }
+
+  .wedding-details {
+    --entry-offset: 8px;
+    animation-delay: calc(var(--entry-start-delay) + 195ms);
+  }
+
+  .panorama-label {
+    --entry-offset: -8px;
+    animation-delay: calc(var(--entry-start-delay) + 285ms);
+  }
+
+  @keyframes announcement-enter {
+    from {
+      opacity: 0;
+      transform: translateY(var(--entry-offset));
+    }
+  }
+}
+
 @media (max-width: 36rem) and (aspect-ratio < 4/5) {
   .countdown-number {
     font-size: clamp(27px, 8.1vw, 33px);
